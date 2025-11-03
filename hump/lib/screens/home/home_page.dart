@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hump/screens/exercise_video_page.dart';
+import 'package:hump/screens/routine_selection_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -6,6 +8,8 @@ class HomePage extends StatelessWidget {
   // Datos simulados (reemplazarás esto con datos de tu lógica de estado)
   final double dailyProgress = 0.40; // 40% completado
   final String recommendedExercise = "Estiramiento de cuello y espalda";
+  final String exerciseDescription =
+      "Gira suavemente la cabeza hacia la derecha e inclínala hacia el hombro. Mantén por 15 segundos y luego repite hacia la izquierda. Para la espalda, realiza un estiramiento de gato-camello.";
 
   @override
   Widget build(BuildContext context) {
@@ -16,18 +20,20 @@ class HomePage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          
-          // --- 1. BARRA DE PROGRESO EN LA PARTE SUPERIOR ---
           const Text(
             'Progreso Diario',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+            style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87),
           ),
           const SizedBox(height: 8),
 
           // Tarjeta para contener la barra de progreso
           Card(
             elevation: 4,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             margin: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.all(16.0),
@@ -39,21 +45,22 @@ class HomePage extends StatelessWidget {
                     children: [
                       const Text(
                         'Meta de Hoy',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       // Porcentaje de progreso
                       Text(
                         '${(dailyProgress * 100).toInt()}%',
                         style: TextStyle(
-                          fontSize: 18, 
-                          fontWeight: FontWeight.bold, 
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
                           color: primaryColor,
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
-                  
+
                   // Barra de Progreso Lineal
                   LinearProgressIndicator(
                     value: dailyProgress,
@@ -64,44 +71,40 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    dailyProgress < 1.0 
-                      ? '¡Sigue así para completar tu objetivo!' 
-                      : '¡Felicidades, objetivo diario completado!',
+                    dailyProgress < 1.0
+                        ? '¡Sigue así para completar tu objetivo!'
+                        : '¡Felicidades, objetivo diario completado!',
                     style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   ),
                 ],
               ),
             ),
           ),
-
-          // --- Separador ---
           const SizedBox(height: 30),
-
-          // --- 2. EJERCICIO RECOMENDADO ---
           const Text(
             'Recomendado para Empezar',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+            style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87),
           ),
           const SizedBox(height: 10),
-          
           Card(
             elevation: 4,
-            color: primaryColor, // Usamos el color primario para destacar la recomendación
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+            color:
+                primaryColor, 
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
             child: ListTile(
               contentPadding: const EdgeInsets.all(15.0),
-              leading: const Icon(
-                Icons.fitness_center_rounded, 
-                color: Colors.white, 
-                size: 30
-              ),
+              leading: const Icon(Icons.fitness_center_rounded,
+                  color: Colors.white, size: 30),
               title: Text(
                 recommendedExercise,
                 style: const TextStyle(
-                  color: Colors.white, 
-                  fontWeight: FontWeight.bold, 
-                  fontSize: 18
-                ),
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18),
               ),
               trailing: Container(
                 padding: const EdgeInsets.all(8),
@@ -109,23 +112,50 @@ class HomePage extends StatelessWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  Icons.play_arrow_rounded, 
-                  color: primaryColor
-                ),
+                child: Icon(Icons.play_arrow_rounded, color: primaryColor),
               ),
               onTap: () {
-                // TODO: Navegar a la pantalla del ejercicio
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Iniciando: $recommendedExercise'))
-                );
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ExerciseVideoPage(
+                            videoAssetPath:
+                                'assets/videos/EstiramientoDeCuelloYEspalda.mp4',
+                            exerciseName: "Estiramiento de Cuello y Espalda",
+                            explanation: exerciseDescription)));
               },
             ),
           ),
-
-          // --- ESPACIO PARA OTRAS SECCIONES (e.g., Stats, Tips) ---
           const SizedBox(height: 40),
-          const Center(child: Text("Otras secciones del Dashboard irán aquí...")),
+          const Text(
+            'Otras opciones',
+            style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87),
+          ),
+          const SizedBox(height: 10),
+          Card(
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15)),
+              child: ListTile(
+                leading: Icon(Icons.list_alt_rounded, color: primaryColor),
+                title: const Text(
+                  'Personalizar y Elegir Rutinas',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                subtitle: const Text(
+                    'Ver rutinas de 10 min, 30 min o crear la tuya.'),
+                trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 18),
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const RoutineSelectionPage()));
+                },
+              )),
+          const SizedBox(height: 40),
         ],
       ),
     );

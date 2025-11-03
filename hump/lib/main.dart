@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hump/screens/splash_screen.dart';
 import 'core/app_theme.dart'; 
-import 'screens/main_screen.dart';
 
 void main() {
   runApp(const PostureApp());
@@ -12,10 +12,10 @@ class PostureApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Posture Track',
+      title: 'Hump Out',
       theme: appTheme, 
       debugShowCheckedModeBanner: false,
-      home: const MainScreen(),
+      home: const SplashScreen(),
     );
   }
 }
